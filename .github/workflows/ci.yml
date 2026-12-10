@@ -33,9 +33,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           # soundfile: imported at module level by test_reproducibility.py
-          # (the pairing determinism test below)
+          # opencv-python (cv2): imported at module level by
+          # video/video_utils.py, itself pulled by formant_conversion.py
           pip install numpy scipy matplotlib statsmodels tslearn pytest \
-            soundfile
+            soundfile opencv-python
 
       - name: Statistics regression against reference_stats.json
         env:
