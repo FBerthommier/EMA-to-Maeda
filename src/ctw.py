@@ -1,4 +1,10 @@
-"""Canonical Time Warping (CTW) alignment and filtering utilities."""
+"""Canonical Time Warping (CTW) alignment and filtering utilities.
+
+Method reference: Feng Zhou and Fernando De la Torre, "Canonical Time
+Warping for Alignment of Human Behavior", Advances in Neural Information
+Processing Systems (NIPS) 22, 2009, pp. 2286-2294. The alignment itself
+uses ``tslearn.metrics.ctw_path`` (tslearn, BSD).
+"""
 
 import numpy as np
 from scipy import signal

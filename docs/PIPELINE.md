@@ -14,6 +14,11 @@ python run_all.py --stage synthesis
 python run_all.py --stage videos   # requires ffmpeg
 ```
 
+Method reference for the CTW alignment (stages 3 and 5): Feng Zhou and
+Fernando De la Torre, "Canonical Time Warping for Alignment of Human
+Behavior", Advances in Neural Information Processing Systems (NIPS) 22,
+2009, pp. 2286-2294 (implementation: `tslearn.metrics.ctw_path`).
+
 ## Dependency graph
 
 ```

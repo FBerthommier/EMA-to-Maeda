@@ -1,0 +1,45 @@
+# Continuous integration: fast statistics regression on every push.
+#
+# The heavy end-to-end reproducibility suite
+# (`python -m pytest tests/`, ~20 min, one core) stays manual — see
+# tests/test_reproducibility.py. CI runs only the fast regression built
+# on tests/reference_stats.json:
+# - fixture integrity (no data needed): the JSON fixture is valid and
+#   internally consistent;
+# - statistics regression: the Figure 2a/2b statistics recomputed from
+#   the git-tracked archived data/ tree match the fixture to 1e-9
+#   (126 correlations read from the archived npy files, ~10 s).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  reference-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scipy matplotlib statsmodels tslearn pytest
+
+      - name: Statistics regression against reference_stats.json
+        env:
+          MPLBACKEND: Agg
+        run: python -m pytest tests/test_reference_stats.py -v
+
+      - name: Seed-126 condition-B pairing determinism
+        env:
+          MPLBACKEND: Agg
+        run: python -m pytest tests/test_reproducibility.py -k pairing -v

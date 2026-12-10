@@ -27,7 +27,9 @@ correlations and statistics between conditions A and B, and produces:
 - the stimulus videos `CondA.mp4`, `CondB.mp4`, `mixAB.mp4` (`video/`).
 
 The mapping between the original research scripts and this refactored
-repository is documented in `docs/mapping.md`.
+repository is documented in `docs/mapping.md`. The CTW method is that of
+Zhou & De la Torre, "Canonical Time Warping for Alignment of Human
+Behavior", NIPS 22, 2009, pp. 2286–2294 (via `tslearn`).
 
 ## 2. Repository layout
 
@@ -133,6 +135,18 @@ Detailed, beginner-oriented tutorials are in `docs/` and the compiled
 (CLI commands, importable API of every module, reproducibility
 guarantees) is the compiled `docs/usage_manual.pdf` (source:
 `docs/usage_manual.tex`).
+
+### Tests and continuous integration
+
+`tests/reference_stats.json` is the published fixture of the Figure 2a/2b
+statistics (means, paired t-tests with Holm correction; values at 12
+significant digits). The fast regression test
+`python -m pytest tests/test_reference_stats.py -q` (~10 s) checks the
+fixture integrity and recomputes the statistics from the archived
+`data/` tree to 1e-9; it is run by the GitHub Actions workflow
+`.github/workflows/ci.yml` on every push to `main`. The full
+end-to-end reproducibility suite (`python -m pytest tests/`, ~20 min)
+stays manual.
 
 ## 6. Data and licenses
 
